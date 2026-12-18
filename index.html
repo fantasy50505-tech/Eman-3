@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى إيمان.. 🌹</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="ambient-petals"></div>
+
+    <audio id="bgMusic" src="music/song.mp3" loop></audio>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="الموسيقى">🎵</button>
+
+    <div class="stage-wrapper">
+
+        <!-- الافتتاحية الفاتحة -->
+        <section class="panel active" id="panel1">
+            <div class="soft-sun-glow"></div>
+            <span class="eyebrow">إلى إيمان</span>
+            <h1 class="opening-title">في لحظات بتغيّر شكل الدنيا كلها..</h1>
+            <p class="opening-lead">
+                مش كل حكاية بتبدأ بصوت عالي؛ في حكايات بتدخل القلب بهدوء، وتخلي كل اللي جاي ليها معنى تاني.
+            </p>
+
+            <div class="whisper-chip" id="whisperChip" onclick="cycleWhisper()">
+                <span id="whisperText">دوسي هنا وشوفي همسة صغيرة.. ✨</span>
+            </div>
+
+            <div class="opening-divider"><span>🌹</span></div>
+            <button class="nav-btn" onclick="goToPanel(2)">حين يبدأ الكلام</button>
+        </section>
+
+        <!-- صفحة الرسمة المتحركة: شخص يهديها وردة -->
+        <section class="panel" id="panel2">
+            <span class="eyebrow">وردة لكِ</span>
+            <div class="rose-stage" onclick="handleCanvasTap(event)">
+                <canvas id="roseGiftCanvas" width="360" height="255"></canvas>
+                <span class="touch-note">المسي الكانفاس وازرعي وردة ✨</span>
+            </div>
+
+            <div class="rose-controls-row">
+                <button class="mini-action-btn" onclick="showerAllPetals()">اغمرها بالورود 🌹</button>
+                <button class="mini-action-btn" onclick="toggleRoseTint()">غيّر لون الوردة 🎨</button>
+            </div>
+
+            <p class="rose-sentence">
+                "سأعطيكي أجمل ورود العالم، لقد خلقت لكي أغمرك بالورود"
+            </p>
+            <button class="nav-btn" onclick="goToPanel(3)">وعندما يظهر الجمال</button>
+        </section>
+
+        <!-- صفحة الصورة 1 + جملة الورد -->
+        <section class="panel" id="panel3">
+            <span class="eyebrow">إيمان</span>
+            <div class="portrait-frame" onclick="handlePhotoTap(event)">
+                <img src="photo1.jpg" alt="إيمان" class="portrait-pic" onerror="this.style.opacity='0.2'">
+                <div class="portrait-scrim">
+                    <p class="rose-beauty-line" id="photoLine">
+                        "الورد يأخذ من اوصافك جمال، ولو الورد لمح جمالك ذبل"
+                    </p>
+                    <span class="photo-tap-hint">المسي الصورة ✨</span>
+                </div>
+            </div>
+            <button class="nav-btn" onclick="goToPanel(4)">وما يكتبه القلب في النهاية</button>
+        </section>
+
+        <!-- صفحة الخطاب الأخير + القلم + الصورة 2 على الطرف + القلب الأحمر الداكن -->
+        <section class="panel" id="panel4">
+            <div class="letter-paper">
+                <div class="pinned-corner-photo" onclick="scatterPetals(event)">
+                    <div class="pin-mark">📌</div>
+                    <img src="photo2.jpg" alt="إيمان" class="corner-pic" onerror="this.style.display='none'">
+                </div>
+
+                <div class="letter-salutation">إلى إيمان..</div>
+
+                <div class="letter-body">
+                    <span id="letterTypedText"></span><span class="active-pen" id="activePen">✒️</span>
+                </div>
+
+                <div class="dark-crimson-heart" id="darkCrimsonHeart" onclick="scatterPetals(event)">❤️</div>
+            </div>
+
+            <button class="nav-btn" onclick="scatterPetals(event)">أحبكِ يا إيمان ❤️</button>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
